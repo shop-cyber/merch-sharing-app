@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.sqlite"
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean   @default(false)
+}
+
+model Vendor {
+  id            Int      @id @default(autoincrement())
+  name          String
+  email         String   @unique
+  password      String
+  isApproved    Boolean  @default(false)
+  taxStatus     String   @default("fizikuri")
+  logo          String?
+  description   String?
+  createdAt     DateTime @default(now())
+  products      VendorProduct[]
+}
+
+model VendorProduct {
+  id          Int      @id @default(autoincrement())
+  vendorId    Int
+  productId   String
+  title       String
+  shopifyId   String
+  vendor      Vendor   @relation(fields: [vendorId], references: [id])
+}
